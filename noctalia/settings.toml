@@ -191,7 +191,7 @@ community_palette = "Nord Aurora"
 custom_palette = "4w7e9vu1ncua1-mo"
 mode = "dark"
 source = "wallpaper"
-wallpaper_scheme = "muted"
+wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
     builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty" ]
