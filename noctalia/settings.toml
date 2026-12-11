@@ -88,7 +88,7 @@ order = [ "default" ]
         enabled = true
         fill = "surface_container"
         id = "g2"
-        members = [ "network", "bluetooth", "volume", "brightness", "battery" ]
+        members = [ "network", "bluetooth", "volume", "brightness", "power_profile", "battery" ]
         opacity = 0.92
         padding = 6.0
 
