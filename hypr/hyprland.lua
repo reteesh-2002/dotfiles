@@ -182,6 +182,7 @@ hl.bind(mainMod .. " + J",      hl.dsp.layout("togglesplit"))
 -- Wallpaper & dynamic theme cycling
 hl.bind(mainMod .. " + W",         hl.dsp.exec_cmd("noctalia msg wallpaper-next"))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("noctalia msg wallpaper-random"))
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("wallpaper-menu"))
 
 -- Focus navigation
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

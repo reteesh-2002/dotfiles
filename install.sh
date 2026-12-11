@@ -35,8 +35,16 @@ link_file "$DOTFILES_DIR/hypr/hyprlock.conf" "$HOME/.config/hypr/hyprlock.conf"
 # Noctalia shell & dynamic wallpaper theming
 link_file "$DOTFILES_DIR/noctalia/settings.toml" "$HOME/.local/state/noctalia/settings.toml"
 
-# Kitty
-link_file "$DOTFILES_DIR/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
+# Kitty, Fastfetch, btop & cava
+link_file "$DOTFILES_DIR/kitty/kitty.conf"        "$HOME/.config/kitty/kitty.conf"
+link_file "$DOTFILES_DIR/fastfetch/config.jsonc"  "$HOME/.config/fastfetch/config.jsonc"
+link_file "$DOTFILES_DIR/btop/btop.conf"          "$HOME/.config/btop/btop.conf"
+link_file "$DOTFILES_DIR/cava/config"             "$HOME/.config/cava/config"
+
+# Scripts & Wallpapers
+mkdir -p "$HOME/.local/bin" "$HOME/Pictures"
+link_file "$DOTFILES_DIR/scripts/wallpaper-menu" "$HOME/.local/bin/wallpaper-menu"
+link_file "$DOTFILES_DIR/wallpapers"             "$HOME/Pictures/Wallpaper"
 
 # GTK 3 / GTK 4 & Thunar
 link_file "$DOTFILES_DIR/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
@@ -47,8 +55,7 @@ link_file "$DOTFILES_DIR/Thunar/uca.xml"       "$HOME/.config/Thunar/uca.xml"
 # Build & enable lightweight Rust theme-sync background service
 if command -v cargo >/dev/null 2>&1; then
     (cd "$DOTFILES_DIR/theme-sync" && cargo build --release)
-    mkdir -p "$HOME/.local/bin"
-    cp "$DOTFILES_DIR/theme-sync/target/release/theme-sync" "$HOME/.local/bin/theme-sync"
+    install -m 755 "$DOTFILES_DIR/theme-sync/target/release/theme-sync" "$HOME/.local/bin/theme-sync"
     "$HOME/.local/bin/theme-sync" --once || true
 fi
 
@@ -56,6 +63,7 @@ link_file "$DOTFILES_DIR/systemd/user/theme-sync.service" "$HOME/.config/systemd
 if command -v systemctl >/dev/null 2>&1; then
     systemctl --user daemon-reload || true
     systemctl --user enable --now theme-sync.service || true
+    systemctl --user restart theme-sync.service || true
 fi
 
 # Apply GTK/icon/cursor defaults if gsettings is available

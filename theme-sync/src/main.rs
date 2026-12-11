@@ -218,6 +218,27 @@ $surface_lowest = {surface}
     )
 }
 
+fn render_qt6ct_colors(p: &Palette) -> String {
+    let bg = format!("#ff{}", p.bg.trim_start_matches('#'));
+    let bg_alt = format!("#ff{}", p.bg_alt.trim_start_matches('#'));
+    let fg = format!("#ff{}", p.fg.trim_start_matches('#'));
+    let accent = format!("#ff{}", p.accent.trim_start_matches('#'));
+    let accent_fg = format!("#ff{}", p.accent_fg.trim_start_matches('#'));
+
+    // 21-entry ColorScheme palette for qt6ct
+    let active = format!(
+        "{fg}, {bg_alt}, {bg_alt}, {bg_alt}, {bg}, {bg_alt}, {fg}, {fg}, {fg}, {bg}, {bg}, {bg}, {accent}, {accent_fg}, {accent}, {accent}, {bg_alt}, {fg}, {bg_alt}, {fg}, {accent}"
+    );
+    let disabled = format!(
+        "#80{fg_raw}, {bg_alt}, {bg_alt}, {bg_alt}, {bg}, {bg_alt}, #80{fg_raw}, #80{fg_raw}, #80{fg_raw}, {bg}, {bg}, {bg}, {bg_alt}, #80{fg_raw}, {accent}, {accent}, {bg_alt}, {fg}, {bg_alt}, {fg}, {accent}",
+        fg_raw = p.fg.trim_start_matches('#'),
+    );
+
+    format!(
+        "[ColorScheme]\nactive_colors={active}\ndisabled_colors={disabled}\ninactive_colors={active}\n"
+    )
+}
+
 fn sync_once(home: &Path) {
     let source = home.join(".config/gtk-3.0/noctalia.css");
     let Some(palette) = parse_noctalia_gtk_css(&source) else {
@@ -229,6 +250,9 @@ fn sync_once(home: &Path) {
 
     let hypr_out = home.join(".config/hypr/noctalia/noctalia-colors.conf");
     let _ = write_if_changed(&hypr_out, &render_hypr_colors(&palette));
+
+    let qt6_out = home.join(".config/qt6ct/colors/noctalia.conf");
+    let _ = write_if_changed(&qt6_out, &render_qt6ct_colors(&palette));
 }
 
 fn mtime(path: &Path) -> Option<SystemTime> {

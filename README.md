@@ -22,6 +22,7 @@ Lightweight, wallpaper-driven Hyprland setup on CachyOS powered by **Noctalia**,
 | `SUPER + D` | Toggle Noctalia Launcher |
 | `SUPER + W` | Next wallpaper & re-theme |
 | `SUPER + SHIFT + W` | Random wallpaper & re-theme |
+| `SUPER + SHIFT + T` | Open theme category / scheme picker (`wallpaper-menu`) |
 | `SUPER + Q` | Close window |
 | `SUPER + F` | Toggle floating |
 | `SUPER + L` | Lock screen (Hyprlock) |

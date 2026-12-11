@@ -1,11 +1,11 @@
 config_version = 20
 
 [bar]
-order = [ "default", "bottom" ]
+order = [ "default" ]
 
     [bar.bottom]
     center = [ "active_window" ]
-    enabled = true
+    enabled = false
     end = [ "group:g2", "group:g3", "control-center" ]
     margin_ends = 0
     position = "bottom"
@@ -44,19 +44,41 @@ order = [ "default", "bottom" ]
 
     [bar.default]
     center = [ "workspaces" ]
-    end = [ "group:g3", "group:g1", "group:g2", "session" ]
-    margin_ends = 0
-    start = [ "launcher", "wallpaper", "group:g4" ]
+    end = [ "group:g3", "group:net", "group:g1", "group:g2", "tray", "control-center", "session" ]
+    margin_ends = 10
+    start = [ "launcher", "wallpaper", "group:sys", "group:g4" ]
 
         [[bar.default.capsule_group]]
-        accordion = false
+        accordion = true
         accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "sys"
+        members = [ "temp", "cpu", "ram", "asus_fan" ]
+        opacity = 0.92
+        padding = 6.0
+
+        [[bar.default.capsule_group]]
+        accordion = true
+        accordion_direction = "start"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "net"
+        members = [ "network_rx", "network_tx" ]
+        opacity = 0.92
+        padding = 6.0
+
+        [[bar.default.capsule_group]]
+        accordion = true
+        accordion_direction = "start"
         border_width = 1.0
         enabled = true
         fill = "surface_container"
         id = "g1"
         members = [ "notifications", "clipboard", "screenshot", "caffeine" ]
-        opacity = 1.0
+        opacity = 0.92
         padding = 6.0
 
         [[bar.default.capsule_group]]
@@ -66,8 +88,8 @@ order = [ "default", "bottom" ]
         enabled = true
         fill = "surface_container"
         id = "g2"
-        members = [ "network", "bluetooth", "volume", "input_volume", "brightness", "battery" ]
-        opacity = 1.0
+        members = [ "network", "bluetooth", "volume", "brightness", "battery" ]
+        opacity = 0.92
         padding = 6.0
 
         [[bar.default.capsule_group]]
@@ -78,18 +100,18 @@ order = [ "default", "bottom" ]
         fill = "surface_container"
         id = "g3"
         members = [ "clock", "date", "weather" ]
-        opacity = 1.0
+        opacity = 0.92
         padding = 6.0
 
         [[bar.default.capsule_group]]
-        accordion = false
+        accordion = true
         accordion_direction = "end"
         border_width = 1.0
         enabled = true
         fill = "surface_container"
         id = "g4"
         members = [ "media" ]
-        opacity = 1.0
+        opacity = 0.92
         padding = 6.0
 
 [desktop_widgets]
@@ -190,24 +212,24 @@ builtin = "Nord"
 community_palette = "Nord Aurora"
 custom_palette = "4w7e9vu1ncua1-mo"
 mode = "dark"
-source = "builtin"
+source = "wallpaper"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
-    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty" ]
-    community_ids = [ "antigravity", "fastfetch", "heroiclauncher", "telegram", "thunar", "vscode", "zen-browser" ]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "qt" ]
+    community_ids = [ "antigravity", "fastfetch", "heroiclauncher", "papirus-icons", "telegram", "thunar", "vscode", "zen-browser" ]
 
 [wallpaper.automation]
 enabled = true
 
 [wallpaper.default]
-path = "/home/redark/Pictures/Wallpaper/Nord/10.png"
+path = "/home/redark/Pictures/Wallpaper/RosePine/bocchi-studio.jpg"
 
 [wallpaper.last]
-path = "/home/redark/Pictures/Wallpaper/Nord/10.png"
+path = "/home/redark/Pictures/Wallpaper/RosePine/bocchi-studio.jpg"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/redark/Pictures/Wallpaper/Nord/10.png"
+path = "/home/redark/Pictures/Wallpaper/RosePine/bocchi-studio.jpg"
 
 [[wallpaper.favorite]]
 path = "/home/redark/Pictures/screenshot_20260906_004010-region.png"
@@ -216,13 +238,13 @@ theme_mode = "auto"
 [[wallpaper.favorite]]
 builtin_palette = "Nord"
 palette_source = "builtin"
-path = "/home/redark/Pictures/Wallpaper/Nord/ign-0008.png"
+path = "/home/redark/Pictures/Wallpaper/ign-0008.png"
 theme_mode = "dark"
 
 [[wallpaper.favorite]]
 builtin_palette = "Nord"
 palette_source = "builtin"
-path = "/home/redark/Pictures/Wallpaper/Nord/nordtest1.png"
+path = "/home/redark/Pictures/Wallpaper/nordtest1.png"
 theme_mode = "dark"
 
 [widget.asus_fan]
