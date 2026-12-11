@@ -46,10 +46,11 @@ mkdir -p "$HOME/.local/bin" "$HOME/Pictures"
 link_file "$DOTFILES_DIR/scripts/wallpaper-menu" "$HOME/.local/bin/wallpaper-menu"
 link_file "$DOTFILES_DIR/wallpapers"             "$HOME/Pictures/Wallpaper"
 
-# GTK 3 / GTK 4 & Thunar
+# GTK 3 / GTK 4, Qt6 & Thunar
 link_file "$DOTFILES_DIR/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
 link_file "$DOTFILES_DIR/gtk-3.0/gtk.css"      "$HOME/.config/gtk-3.0/gtk.css"
 link_file "$DOTFILES_DIR/gtk-4.0/gtk.css"      "$HOME/.config/gtk-4.0/gtk.css"
+link_file "$DOTFILES_DIR/qt6ct/qt6ct.conf"     "$HOME/.config/qt6ct/qt6ct.conf"
 link_file "$DOTFILES_DIR/Thunar/uca.xml"       "$HOME/.config/Thunar/uca.xml"
 
 # Build & enable lightweight Rust theme-sync background service
