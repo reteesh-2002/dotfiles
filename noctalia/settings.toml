@@ -190,7 +190,7 @@ builtin = "Nord"
 community_palette = "Nord Aurora"
 custom_palette = "4w7e9vu1ncua1-mo"
 mode = "dark"
-source = "wallpaper"
+source = "builtin"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
@@ -201,13 +201,13 @@ wallpaper_scheme = "m3-tonal-spot"
 enabled = true
 
 [wallpaper.default]
-path = "/home/redark/Pictures/Wallpaper/nordtest1.png"
+path = "/home/redark/Pictures/Wallpaper/Nord/10.png"
 
 [wallpaper.last]
-path = "/home/redark/Pictures/Wallpaper/nordtest1.png"
+path = "/home/redark/Pictures/Wallpaper/Nord/10.png"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/redark/Pictures/Wallpaper/nordtest1.png"
+path = "/home/redark/Pictures/Wallpaper/Nord/10.png"
 
 [[wallpaper.favorite]]
 path = "/home/redark/Pictures/screenshot_20260906_004010-region.png"
@@ -216,13 +216,13 @@ theme_mode = "auto"
 [[wallpaper.favorite]]
 builtin_palette = "Nord"
 palette_source = "builtin"
-path = "/home/redark/Pictures/Wallpaper/ign-0008.png"
+path = "/home/redark/Pictures/Wallpaper/Nord/ign-0008.png"
 theme_mode = "dark"
 
 [[wallpaper.favorite]]
 builtin_palette = "Nord"
 palette_source = "builtin"
-path = "/home/redark/Pictures/Wallpaper/nordtest1.png"
+path = "/home/redark/Pictures/Wallpaper/Nord/nordtest1.png"
 theme_mode = "dark"
 
 [widget.asus_fan]
