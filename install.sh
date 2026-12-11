@@ -44,10 +44,24 @@ link_file "$DOTFILES_DIR/gtk-3.0/gtk.css"      "$HOME/.config/gtk-3.0/gtk.css"
 link_file "$DOTFILES_DIR/gtk-4.0/gtk.css"      "$HOME/.config/gtk-4.0/gtk.css"
 link_file "$DOTFILES_DIR/Thunar/uca.xml"       "$HOME/.config/Thunar/uca.xml"
 
+# Build & enable lightweight Rust theme-sync background service
+if command -v cargo >/dev/null 2>&1; then
+    (cd "$DOTFILES_DIR/theme-sync" && cargo build --release)
+    mkdir -p "$HOME/.local/bin"
+    cp "$DOTFILES_DIR/theme-sync/target/release/theme-sync" "$HOME/.local/bin/theme-sync"
+    "$HOME/.local/bin/theme-sync" --once || true
+fi
+
+link_file "$DOTFILES_DIR/systemd/user/theme-sync.service" "$HOME/.config/systemd/user/theme-sync.service"
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl --user daemon-reload || true
+    systemctl --user enable --now theme-sync.service || true
+fi
+
 # Apply GTK/icon/cursor defaults if gsettings is available
 if command -v gsettings >/dev/null 2>&1; then
     gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' || true
-    gsettings set org.gnome.desktop.interface icon-theme 'Tela-dark' || true
+    gsettings set org.gnome.desktop.interface icon-theme 'Nordzy-dark' || true
     gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice' || true
 fi
 

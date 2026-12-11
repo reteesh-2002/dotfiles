@@ -1,0 +1,11 @@
+[Unit]
+Description=Lightweight Noctalia wallpaper theme sync engine
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/theme-sync
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

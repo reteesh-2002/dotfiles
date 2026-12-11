@@ -9,5 +9,9 @@ hypr/noctalia/noctalia-colors.conf
 hypr/noctalia.lua
 kitty/themes/noctalia.conf
 gtk-3.0/noctalia.css
+gtk-3.0/thunar-dynamic.css
 gtk-4.0/noctalia.css
 gtk-4.0/noctalia-extensions.css
+
+# Rust build artifacts
+theme-sync/target/
