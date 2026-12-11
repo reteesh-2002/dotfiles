@@ -1,0 +1,13 @@
+# OS / Editor junk
+.DS_Store
+*.bak
+*.swp
+*~
+
+# Generated theme outputs (regenerated dynamically from wallpaper)
+hypr/noctalia/noctalia-colors.conf
+hypr/noctalia.lua
+kitty/themes/noctalia.conf
+gtk-3.0/noctalia.css
+gtk-4.0/noctalia.css
+gtk-4.0/noctalia-extensions.css

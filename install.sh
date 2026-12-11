@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BACKUP_SUFFIX=".bak.$(date +%Y%m%d_%H%M%S)"
+
+link_file() {
+    local src="$1"
+    local dst="$2"
+
+    mkdir -p "$(dirname "$dst")"
+
+    if [[ -L "$dst" && "$(readlink -f "$dst")" == "$(readlink -f "$src")" ]]; then
+        echo "[ok]      $dst"
+        return
+    fi
+
+    if [[ -e "$dst" || -L "$dst" ]]; then
+        mv "$dst" "${dst}${BACKUP_SUFFIX}"
+        echo "[backup]  $dst -> ${dst}${BACKUP_SUFFIX}"
+    fi
+
+    ln -s "$src" "$dst"
+    echo "[linked]  $dst -> $src"
+}
+
+echo "Installing dotfiles from $DOTFILES_DIR..."
+
+# Hyprland & lock/idle
+link_file "$DOTFILES_DIR/hypr/hyprland.conf" "$HOME/.config/hypr/hyprland.conf"
+link_file "$DOTFILES_DIR/hypr/hyprland.lua"  "$HOME/.config/hypr/hyprland.lua"
+link_file "$DOTFILES_DIR/hypr/hypridle.conf" "$HOME/.config/hypr/hypridle.conf"
+link_file "$DOTFILES_DIR/hypr/hyprlock.conf" "$HOME/.config/hypr/hyprlock.conf"
+
+# Noctalia shell & dynamic wallpaper theming
+link_file "$DOTFILES_DIR/noctalia/settings.toml" "$HOME/.local/state/noctalia/settings.toml"
+
+# Kitty
+link_file "$DOTFILES_DIR/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
+
+# GTK 3 / GTK 4 & Thunar
+link_file "$DOTFILES_DIR/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
+link_file "$DOTFILES_DIR/gtk-3.0/gtk.css"      "$HOME/.config/gtk-3.0/gtk.css"
+link_file "$DOTFILES_DIR/gtk-4.0/gtk.css"      "$HOME/.config/gtk-4.0/gtk.css"
+link_file "$DOTFILES_DIR/Thunar/uca.xml"       "$HOME/.config/Thunar/uca.xml"
+
+# Apply GTK/icon/cursor defaults if gsettings is available
+if command -v gsettings >/dev/null 2>&1; then
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' || true
+    gsettings set org.gnome.desktop.interface icon-theme 'Tela-dark' || true
+    gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice' || true
+fi
+
+# Reload Noctalia & apply wallpaper templates if running
+if command -v noctalia >/dev/null 2>&1 && pgrep -x noctalia >/dev/null 2>&1; then
+    noctalia msg config-reload || true
+    noctalia msg templates-apply || true
+fi
+
+echo "Done!"
