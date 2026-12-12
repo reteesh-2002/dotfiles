@@ -72,10 +72,10 @@ check_deps() {
     fi
 
     if [[ "${reply,,}" == "y" || "${reply,,}" == "yes" ]]; then
-        if command -v paru >/dev/null 2>&1; then
-            paru -S --needed "${missing[@]}"
-        elif command -v yay >/dev/null 2>&1; then
+        if command -v yay >/dev/null 2>&1; then
             yay -S --needed "${missing[@]}"
+        elif command -v paru >/dev/null 2>&1; then
+            paru -S --needed "${missing[@]}"
         elif command -v pacman >/dev/null 2>&1; then
             sudo pacman -S --needed "${missing[@]}"
         else
