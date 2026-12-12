@@ -5,9 +5,8 @@
 Lightweight, wallpaper-driven Hyprland setup on CachyOS powered by **Noctalia**, **Kitty**, **Fish**, and **Thunar**.
 
 ## Highlights
-- **Dynamic Wallpaper Colors**: Changing your wallpaper automatically updates colors across Noctalia bars/widgets, Hyprland borders/groupbars, Hyprlock, Kitty, GTK3 (Thunar), GTK4, btop, cava, fastfetch, Zen Browser, and VS Code.
-- **Zero Bloat**: Uses Noctalia's native template engine and lightweight shell configs — no heavy background daemons or custom Rust builds.
-- **Thunar Integration**: GTK3 dynamic theming (`noctalia.css`), `Tela-dark` icons, `Bibata-Modern-Ice` cursor, and custom right-click actions (*Open Kitty Here*, *Set as Wallpaper*).
+- **Dynamic Wallpaper Colors**: Changing your wallpaper automatically updates colors across Noctalia bars/widgets, Hyprland borders/groupbars, Hyprlock, Kitty, GTK3/GTK4, Qt6 (`qt6ct`), btop, cava, fastfetch, Zen Browser, and VS Code.
+- **Lightweight**: Uses Noctalia's native template engine plus a tiny zero-dependency Rust `theme-sync` daemon.
 
 ## Structure
 - `hypr/` — `hyprland.conf`, `hyprland.lua`, `hypridle.conf`, `hyprlock.conf`
