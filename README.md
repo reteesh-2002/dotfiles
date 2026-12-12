@@ -1,6 +1,8 @@
 # Hyprland Dotfiles
 
-Lightweight, wallpaper-driven Hyprland setup on CachyOS powered by **Noctalia**, **Kitty**, and **Thunar**.
+![Desktop Preview](screenshots/preview.png)
+
+Lightweight, wallpaper-driven Hyprland setup on CachyOS powered by **Noctalia**, **Kitty**, **Fish**, and **Thunar**.
 
 ## Highlights
 - **Dynamic Wallpaper Colors**: Changing your wallpaper automatically updates colors across Noctalia bars/widgets, Hyprland borders/groupbars, Hyprlock, Kitty, GTK3 (Thunar), GTK4, btop, cava, fastfetch, Zen Browser, and VS Code.

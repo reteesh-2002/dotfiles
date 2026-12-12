@@ -35,11 +35,14 @@ link_file "$DOTFILES_DIR/hypr/hyprlock.conf" "$HOME/.config/hypr/hyprlock.conf"
 # Noctalia shell & dynamic wallpaper theming
 link_file "$DOTFILES_DIR/noctalia/settings.toml" "$HOME/.local/state/noctalia/settings.toml"
 
-# Kitty, Fastfetch, btop & cava
-link_file "$DOTFILES_DIR/kitty/kitty.conf"        "$HOME/.config/kitty/kitty.conf"
-link_file "$DOTFILES_DIR/fastfetch/config.jsonc"  "$HOME/.config/fastfetch/config.jsonc"
-link_file "$DOTFILES_DIR/btop/btop.conf"          "$HOME/.config/btop/btop.conf"
-link_file "$DOTFILES_DIR/cava/config"             "$HOME/.config/cava/config"
+# Kitty, Fish, Fastfetch, btop & cava
+link_file "$DOTFILES_DIR/kitty/kitty.conf"                       "$HOME/.config/kitty/kitty.conf"
+link_file "$DOTFILES_DIR/fish/config.fish"                       "$HOME/.config/fish/config.fish"
+link_file "$DOTFILES_DIR/fish/functions/fish_prompt.fish"        "$HOME/.config/fish/functions/fish_prompt.fish"
+link_file "$DOTFILES_DIR/fish/functions/fish_right_prompt.fish"  "$HOME/.config/fish/functions/fish_right_prompt.fish"
+link_file "$DOTFILES_DIR/fastfetch/config.jsonc"                 "$HOME/.config/fastfetch/config.jsonc"
+link_file "$DOTFILES_DIR/btop/btop.conf"                         "$HOME/.config/btop/btop.conf"
+link_file "$DOTFILES_DIR/cava/config"                            "$HOME/.config/cava/config"
 
 # Scripts & Wallpapers
 mkdir -p "$HOME/.local/bin" "$HOME/Pictures"
