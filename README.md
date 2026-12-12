@@ -1,6 +1,6 @@
 # Hyprland Dotfiles
 
-![Desktop Preview](screenshots/preview.png)
+![Desktop Preview](screenshots/preview.jpg)
 
 Lightweight, wallpaper-driven Hyprland setup on CachyOS powered by **Noctalia**, **Kitty**, **Fish**, and **Thunar**.
 

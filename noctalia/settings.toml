@@ -223,13 +223,13 @@ wallpaper_scheme = "m3-tonal-spot"
 enabled = true
 
 [wallpaper.default]
-path = "/home/redark/Pictures/Wallpaper/Gruvbox/PJbX0MG.png"
+path = "/home/redark/Pictures/Wallpaper/Gruvbox/Boxes.png"
 
 [wallpaper.last]
-path = "/home/redark/Pictures/Wallpaper/Gruvbox/PJbX0MG.png"
+path = "/home/redark/Pictures/Wallpaper/Gruvbox/Boxes.png"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/redark/Pictures/Wallpaper/Gruvbox/PJbX0MG.png"
+path = "/home/redark/Pictures/Wallpaper/Gruvbox/Boxes.png"
 
 [[wallpaper.favorite]]
 path = "/home/redark/Pictures/screenshot_20260906_004010-region.png"
