@@ -28,7 +28,7 @@ impl Default for Palette {
 }
 
 fn home_dir() -> PathBuf {
-    PathBuf::from(env::var("HOME").unwrap_or_else(|_| "/home/redark".into()))
+    PathBuf::from(env::var("HOME").expect("HOME environment variable must be set"))
 }
 
 fn parse_noctalia_gtk_css(path: &Path) -> Option<Palette> {

@@ -26,6 +26,73 @@ link_file() {
 
 echo "Installing dotfiles from $DOTFILES_DIR..."
 
+# Check dependencies and offer to install missing ones (Arch / CachyOS)
+check_deps() {
+    local -A cmd_pkg=(
+        [hyprctl]="hyprland"
+        [noctalia]="noctalia-shell"
+        [kitty]="kitty"
+        [fish]="fish"
+        [thunar]="thunar"
+        [fastfetch]="fastfetch"
+        [btop]="btop"
+        [cava]="cava"
+        [qt6ct]="qt6ct"
+        [cargo]="rust"
+        [grim]="grim"
+        [slurp]="slurp"
+        [swappy]="swappy"
+        [wl-copy]="wl-clipboard"
+        [brightnessctl]="brightnessctl"
+        [playerctl]="playerctl"
+    )
+    local missing=()
+    for cmd in "${!cmd_pkg[@]}"; do
+        if ! command -v "$cmd" >/dev/null 2>&1; then
+            missing+=("${cmd_pkg[$cmd]}")
+        fi
+    done
+
+    if command -v pacman >/dev/null 2>&1; then
+        for pkg in papirus-icon-theme ttf-jetbrains-mono-nerd; do
+            pacman -Q "$pkg" >/dev/null 2>&1 || missing+=("$pkg")
+        done
+    fi
+
+    if (( ${#missing[@]} == 0 )); then
+        echo "[ok]      All required packages are installed."
+        return
+    fi
+
+    echo "Missing packages: ${missing[*]}"
+    if [[ -t 0 ]]; then
+        read -rp "Install missing packages now? (may prompt for sudo password) [y/N]: " reply
+    else
+        reply="n"
+    fi
+
+    if [[ "${reply,,}" == "y" || "${reply,,}" == "yes" ]]; then
+        if command -v paru >/dev/null 2>&1; then
+            paru -S --needed "${missing[@]}"
+        elif command -v yay >/dev/null 2>&1; then
+            yay -S --needed "${missing[@]}"
+        elif command -v pacman >/dev/null 2>&1; then
+            sudo pacman -S --needed "${missing[@]}"
+        else
+            echo "Please install these packages using your distro's package manager: ${missing[*]}"
+        fi
+    else
+        echo "Skipping package installation; continuing with config symlinks..."
+    fi
+}
+
+check_deps
+
+# Adapt literal home paths when running under a different username
+if [[ "$HOME" != "/home/redark" ]]; then
+    sed -i "s|/home/redark|$HOME|g" "$DOTFILES_DIR/qt6ct/qt6ct.conf" "$DOTFILES_DIR/noctalia/settings.toml"
+fi
+
 # Hyprland & lock/idle
 link_file "$DOTFILES_DIR/hypr/hyprland.conf" "$HOME/.config/hypr/hyprland.conf"
 link_file "$DOTFILES_DIR/hypr/hyprland.lua"  "$HOME/.config/hypr/hyprland.lua"
