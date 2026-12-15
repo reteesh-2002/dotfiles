@@ -120,9 +120,10 @@ link_file "$DOTFILES_DIR/wallpapers"             "$HOME/Pictures/Wallpaper"
 link_file "$DOTFILES_DIR/gtk-3.0/settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
 link_file "$DOTFILES_DIR/gtk-3.0/gtk.css"      "$HOME/.config/gtk-3.0/gtk.css"
 link_file "$DOTFILES_DIR/gtk-4.0/gtk.css"      "$HOME/.config/gtk-4.0/gtk.css"
-link_file "$DOTFILES_DIR/qt6ct/qt6ct.conf"     "$HOME/.config/qt6ct/qt6ct.conf"
-link_file "$DOTFILES_DIR/vscode/settings.json" "$HOME/.config/Code/User/settings.json"
-link_file "$DOTFILES_DIR/Thunar/uca.xml"       "$HOME/.config/Thunar/uca.xml"
+link_file "$DOTFILES_DIR/qt6ct/qt6ct.conf"                             "$HOME/.config/qt6ct/qt6ct.conf"
+link_file "$DOTFILES_DIR/vscode/settings.json"                         "$HOME/.config/Code/User/settings.json"
+link_file "$DOTFILES_DIR/xdg-desktop-portal/hyprland-portals.conf"     "$HOME/.config/xdg-desktop-portal/hyprland-portals.conf"
+link_file "$DOTFILES_DIR/Thunar/uca.xml"                               "$HOME/.config/Thunar/uca.xml"
 
 # Build & enable lightweight Rust theme-sync background service
 if command -v cargo >/dev/null 2>&1; then
