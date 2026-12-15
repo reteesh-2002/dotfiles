@@ -140,7 +140,9 @@ iconview.view:selected,
 .thunar .sidebar,
 .thunar .sidebar treeview.view,
 placessidebar,
-placessidebar list {{
+placessidebar list,
+filechooser placessidebar,
+filechooser .sidebar {{
     background-color: {bg_alt};
     color: {fg};
 }}
@@ -148,8 +150,27 @@ placessidebar list {{
 .thunar scrolledwindow,
 .thunar treeview.view,
 .thunar iconview.view,
-.thunar paned {{
+.thunar paned,
+filechooser,
+filechooser box,
+filechooser paned,
+filechooser stack,
+filechooser scrolledwindow,
+filechooser treeview.view,
+filechooser list {{
     background-color: {bg};
+    color: {fg};
+}}
+
+filechooser .path-bar button,
+.path-bar button {{
+    background-color: {bg_alt};
+    color: {fg};
+}}
+
+filechooser .path-bar button:checked,
+.path-bar button:checked {{
+    background-color: alpha({accent}, 0.25);
     color: {fg};
 }}
 
