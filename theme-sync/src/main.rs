@@ -239,6 +239,27 @@ fn render_qt6ct_colors(p: &Palette) -> String {
     )
 }
 
+fn render_vscode_manifest() -> &'static str {
+    r#"{
+  "name": "noctaliatheme",
+  "displayName": "Noctalia Theme",
+  "publisher": "noctalia",
+  "version": "0.0.5",
+  "engines": { "vscode": "^1.70.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      {
+        "label": "NoctaliaTheme",
+        "uiTheme": "vs-dark",
+        "path": "./themes/NoctaliaTheme-color-theme.json"
+      }
+    ]
+  }
+}
+"#
+}
+
 fn sync_once(home: &Path) {
     let source = home.join(".config/gtk-3.0/noctalia.css");
     let Some(palette) = parse_noctalia_gtk_css(&source) else {
@@ -253,6 +274,11 @@ fn sync_once(home: &Path) {
 
     let qt6_out = home.join(".config/qt6ct/colors/noctalia.conf");
     let _ = write_if_changed(&qt6_out, &render_qt6ct_colors(&palette));
+
+    let vscode_ext_dir = home.join(".vscode/extensions/noctalia.noctaliatheme-0.0.5");
+    if vscode_ext_dir.join("themes/NoctaliaTheme-color-theme.json").exists() {
+        let _ = write_if_changed(&vscode_ext_dir.join("package.json"), render_vscode_manifest());
+    }
 }
 
 fn mtime(path: &Path) -> Option<SystemTime> {
