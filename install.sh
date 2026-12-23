@@ -33,15 +33,13 @@ check_deps() {
         [noctalia]="noctalia-shell"
         [kitty]="kitty"
         [fish]="fish"
+        [luciole]="luciole"
         [thunar]="thunar"
         [fastfetch]="fastfetch"
         [btop]="btop"
         [cava]="cava"
         [qt6ct]="qt6ct"
         [cargo]="rust"
-        [grim]="grim"
-        [slurp]="slurp"
-        [swappy]="swappy"
         [wl-copy]="wl-clipboard"
         [brightnessctl]="brightnessctl"
         [playerctl]="playerctl"
@@ -144,6 +142,11 @@ if command -v gsettings >/dev/null 2>&1; then
     gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' || true
     gsettings set org.gnome.desktop.interface icon-theme 'Nordzy-dark' || true
     gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice' || true
+fi
+
+# Prefer Luciole as default file manager if installed
+if command -v luciole >/dev/null 2>&1 && command -v xdg-mime >/dev/null 2>&1; then
+    xdg-mime default luciole.desktop inode/directory || true
 fi
 
 # Reload Noctalia & apply wallpaper templates if running

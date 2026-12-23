@@ -19,7 +19,7 @@ Lightweight, wallpaper-driven Hyprland setup on CachyOS powered by **Noctalia**,
 | Keybind | Action |
 |---|---|
 | `SUPER + Return` | Open Kitty |
-| `SUPER + E` | Open Thunar |
+| `SUPER + E` | Open Luciole (falls back to Thunar) |
 | `SUPER + D` | Toggle Noctalia Launcher |
 | `SUPER + W` | Next wallpaper & re-theme |
 | `SUPER + SHIFT + W` | Random wallpaper & re-theme |
@@ -27,7 +27,7 @@ Lightweight, wallpaper-driven Hyprland setup on CachyOS powered by **Noctalia**,
 | `SUPER + Q` | Close window |
 | `SUPER + F` | Toggle floating |
 | `SUPER + L` | Lock screen (Hyprlock) |
-| `Print` / `SUPER + Print` | Screenshot (Swappy / Clipboard) |
+| `Print` / `SUPER + Print` | Noctalia Screenshot & Annotate / Region |
 
 ## Install
 ```bash

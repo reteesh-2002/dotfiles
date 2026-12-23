@@ -216,20 +216,23 @@ source = "wallpaper"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
-    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "qt" ]
-    community_ids = [ "antigravity", "fastfetch", "heroiclauncher", "papirus-icons", "telegram", "thunar", "vscode", "zen-browser" ]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "luciole", "qt" ]
+    community_ids = [ "antigravity", "fastfetch", "heroiclauncher", "papirus-icons", "snappy-switcher", "telegram", "thunar", "vscode", "zen-browser" ]
 
 [wallpaper.automation]
 enabled = true
 
 [wallpaper.default]
-path = "/home/redark/Pictures/Wallpaper/Gruvbox/Boxes.png"
+path = "/home/redark/Pictures/Wallpaper/Nord/nord_roads.png"
 
 [wallpaper.last]
-path = "/home/redark/Pictures/Wallpaper/Gruvbox/Boxes.png"
+path = "/home/redark/Pictures/Wallpaper/Nord/nord_roads.png"
+
+[wallpaper.monitors.HDMI-A-1]
+path = "/home/redark/Pictures/Wallpaper/Nord/nord_roads.png"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/redark/Pictures/Wallpaper/Gruvbox/Boxes.png"
+path = "/home/redark/Pictures/Wallpaper/Nord/nord_roads.png"
 
 [[wallpaper.favorite]]
 path = "/home/redark/Pictures/screenshot_20260906_004010-region.png"
@@ -242,10 +245,10 @@ path = "/home/redark/Pictures/Wallpaper/ign-0008.png"
 theme_mode = "dark"
 
 [[wallpaper.favorite]]
-builtin_palette = "Nord"
-palette_source = "builtin"
+palette_source = "wallpaper"
 path = "/home/redark/Pictures/Wallpaper/nordtest1.png"
 theme_mode = "dark"
+wallpaper_scheme = "m3-tonal-spot"
 
 [widget.asus_fan]
 type = "kv7499/asus-fan:asus_fan"
