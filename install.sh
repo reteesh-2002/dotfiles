@@ -144,7 +144,7 @@ fi
 
 # Prefer Luciole as default file manager if installed
 if command -v luciole >/dev/null 2>&1 && command -v xdg-mime >/dev/null 2>&1; then
-    xdg-mime default luciole.desktop inode/directory || true
+    xdg-mime default dev.noctalia.luciole.desktop inode/directory || true
 fi
 
 # Reload Noctalia & apply wallpaper templates if running
