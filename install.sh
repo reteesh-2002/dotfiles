@@ -31,6 +31,7 @@ check_deps() {
     local -A cmd_pkg=(
         [hyprctl]="hyprland"
         [noctalia]="noctalia-shell"
+        [noctalia-greeter]="noctalia-greeter"
         [kitty]="kitty"
         [fish]="fish"
         [luciole]="luciole"
