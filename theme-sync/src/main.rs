@@ -2,6 +2,7 @@ use std::collections::HashMap;
 use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::process::Command;
 use std::thread;
 use std::time::{Duration, SystemTime};
 
@@ -299,6 +300,13 @@ fn sync_once(home: &Path) {
     let vscode_ext_dir = home.join(".vscode/extensions/noctalia.noctaliatheme-0.0.5");
     if vscode_ext_dir.join("themes/NoctaliaTheme-color-theme.json").exists() {
         let _ = write_if_changed(&vscode_ext_dir.join("package.json"), render_vscode_manifest());
+    }
+
+    // Sync wallpaper & palette to noctalia-greeter if installed
+    if Path::new("/usr/bin/noctalia-greeter").exists() {
+        let _ = Command::new("noctalia")
+            .args(["msg", "greeter-sync"])
+            .status();
     }
 }
 
