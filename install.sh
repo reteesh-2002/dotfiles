@@ -69,12 +69,15 @@ check_deps() {
     fi
 
     if [[ "${reply,,}" == "y" || "${reply,,}" == "yes" ]]; then
+        if command -v cachyos-rate-mirrors >/dev/null 2>&1; then
+            sudo cachyos-rate-mirrors || true
+        fi
         if command -v yay >/dev/null 2>&1; then
-            yay -S --needed "${missing[@]}"
+            yay -Syu --needed "${missing[@]}"
         elif command -v paru >/dev/null 2>&1; then
-            paru -S --needed "${missing[@]}"
+            paru -Syu --needed "${missing[@]}"
         elif command -v pacman >/dev/null 2>&1; then
-            sudo pacman -S --needed "${missing[@]}"
+            sudo pacman -Syu --needed "${missing[@]}"
         else
             echo "Please install these packages using your distro's package manager: ${missing[*]}"
         fi
