@@ -3,7 +3,7 @@ set -euo pipefail
 
 WALL_DIR="${HOME}/Pictures/Wallpaper"
 
-choice=$(printf "Nord\nCatppuccin\nGruvbox\nRosePine\nTokyoNight\nEverforest\n[Scheme] m3-tonal-spot\n[Scheme] muted\n[Random]\n" \
+choice=$(printf "Nord\nCatppuccin\nGruvbox\nRosePine\nTokyoNight\nEverforest\nDune\nAnimeScenery\n[Scheme] m3-tonal-spot\n[Scheme] muted\n[Random]\n" \
     | noctalia dmenu --prompt "Theme / Wallpaper:") || exit 0
 
 case "$choice" in
