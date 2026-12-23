@@ -151,10 +151,43 @@ if command -v luciole >/dev/null 2>&1 && command -v xdg-mime >/dev/null 2>&1; th
     xdg-mime default dev.noctalia.luciole.desktop inode/directory || true
 fi
 
+# Configure greetd + noctalia-greeter + keyring PAM unlock if not yet configured
+setup_greeter() {
+    command -v noctalia-greeter >/dev/null 2>&1 || return 0
+    if grep -q "noctalia-greeter-session" /etc/greetd/config.toml 2>/dev/null \
+       && grep -q "pam_gnome_keyring.so" /etc/pam.d/greetd 2>/dev/null; then
+        echo "[ok]      noctalia-greeter & keyring PAM already configured."
+        return 0
+    fi
+
+    [[ -t 0 ]] || return 0
+    read -rp "Configure greetd + noctalia-greeter (replaces SDDM)? [y/N]: " reply
+    [[ "${reply,,}" == "y" || "${reply,,}" == "yes" ]] || return 0
+
+    printf '[terminal]\nvt = 1\n\n[default_session]\ncommand = "/usr/bin/noctalia-greeter-session -- --session Hyprland"\nuser = "greeter"\n' \
+        | sudo tee /etc/greetd/config.toml >/dev/null
+
+    if [[ -x /usr/share/noctalia-greeter/setup_greetd_pam.sh ]]; then
+        sudo /usr/share/noctalia-greeter/setup_greetd_pam.sh || true
+    fi
+
+    if ! grep -q "pam_gnome_keyring.so" /etc/pam.d/greetd 2>/dev/null; then
+        printf '\n-auth       optional     pam_gnome_keyring.so\n-session    optional     pam_gnome_keyring.so auto_start\n' \
+            | sudo tee -a /etc/pam.d/greetd >/dev/null
+    fi
+
+    sudo noctalia-greeter passwordless-sync enable "$USER" || true
+    systemctl is-enabled sddm >/dev/null 2>&1 && sudo systemctl disable sddm || true
+    sudo systemctl enable greetd
+}
+
+setup_greeter
+
 # Reload Noctalia & apply wallpaper templates if running
 if command -v noctalia >/dev/null 2>&1 && pgrep -x noctalia >/dev/null 2>&1; then
     noctalia msg config-reload || true
     noctalia msg templates-apply || true
+    noctalia msg greeter-sync || true
 fi
 
 echo "Done!"
