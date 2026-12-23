@@ -217,22 +217,32 @@ wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
     builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "luciole", "qt" ]
-    community_ids = [ "antigravity", "fastfetch", "heroiclauncher", "papirus-icons", "snappy-switcher", "telegram", "thunar", "vscode", "zen-browser" ]
+    community_ids = [
+        "antigravity",
+        "fastfetch",
+        "heroiclauncher",
+        "papirus-icons",
+        "snappy-switcher",
+        "telegram",
+        "thunar",
+        "vscode",
+        "zen-browser"
+    ]
 
 [wallpaper.automation]
 enabled = true
 
 [wallpaper.default]
-path = "/home/redark/Pictures/Wallpaper/Nord/nord_roads.png"
+path = "/home/redark/Pictures/Wallpaper/Gruvbox/Boxes.png"
 
 [wallpaper.last]
-path = "/home/redark/Pictures/Wallpaper/Nord/nord_roads.png"
+path = "/home/redark/Pictures/Wallpaper/Gruvbox/Boxes.png"
 
 [wallpaper.monitors.HDMI-A-1]
-path = "/home/redark/Pictures/Wallpaper/Nord/nord_roads.png"
+path = "/home/redark/Pictures/Wallpaper/Gruvbox/Boxes.png"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/redark/Pictures/Wallpaper/Nord/nord_roads.png"
+path = "/home/redark/Pictures/Wallpaper/Gruvbox/Boxes.png"
 
 [[wallpaper.favorite]]
 path = "/home/redark/Pictures/screenshot_20260906_004010-region.png"

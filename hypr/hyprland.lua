@@ -15,7 +15,7 @@ hl.monitor({
 ---------------------
 
 local terminal    = "kitty"
-local fileManager = "command -v luciole >/dev/null 2>&1 && luciole || thunar"
+local fileManager = "luciole"
 local menu        = "noctalia msg panel-toggle launcher"
 
 

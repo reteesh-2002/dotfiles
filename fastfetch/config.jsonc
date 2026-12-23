@@ -8,20 +8,20 @@
       "right": 3
     },
     "color": {
-      "1": "#63c6ff",
-      "2": "#63c6dc"
+      "1": "#fcb963",
+      "2": "#e1c163"
     }
   },
   "display": {
     "separator": " -> ",
     "color": {
-      "keys": "#afc6ff",
-      "title": "#bfc6dc"
+      "keys": "#fcb975",
+      "title": "#e1c1a4"
     },
     "percent": {
       "color": {
-        "green": "#dfbbde",
-        "yellow": "#afc6ff",
+        "green": "#bfcc9a",
+        "yellow": "#fcb975",
         "red": "#ffb4ab"
       }
     }
